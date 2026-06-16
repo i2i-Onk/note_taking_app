@@ -1,0 +1,326 @@
+/* === Reset & base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: #f0f2f5;
+  color: #111827;
+  min-height: 100vh;
+}
+
+a {
+  color: #4361ee;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.5rem 0;
+}
+
+/* === Nav === */
+nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  font-weight: 500;
+  color: #111827;
+}
+
+nav a:hover {
+  color: #4361ee;
+  text-decoration: none;
+}
+
+nav span {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+nav span strong {
+  color: #111827;
+}
+
+nav form button {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  padding: 0;
+}
+
+nav form button:hover {
+  color: #dc2626;
+}
+
+/* === Layout === */
+main {
+  max-width: 680px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+/* === Auth & error card === */
+.auth-container {
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.auth-container p {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* === Error messages === */
+ul.errors {
+  list-style: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+ul.errors li + li {
+  margin-top: 0.3rem;
+}
+
+/* === Forms === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-top: 0.5rem;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #111827;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.6;
+}
+
+/* === Buttons === */
+button[type="submit"] {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  background: #4361ee;
+  color: #fff;
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  transition: background-color 0.15s;
+}
+
+button[type="submit"]:hover {
+  background: #2d4fd4;
+}
+
+/* Button + cancel link side by side */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.form-actions button[type="submit"] {
+  margin-top: 0;
+}
+
+.form-actions a {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.form-actions a:hover {
+  color: #111827;
+  text-decoration: none;
+}
+
+/* Danger button for delete */
+.delete-zone button[type="submit"] {
+  background: none;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  font-size: 0.875rem;
+  padding: 0.45rem 1rem;
+}
+
+.delete-zone button[type="submit"]:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+/* === Notes list header === */
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.notes-header h1 {
+  margin-bottom: 0;
+}
+
+.btn-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  background: #4361ee;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.btn-new:hover {
+  background: #2d4fd4;
+  text-decoration: none;
+  color: #fff;
+}
+
+/* === Notes list === */
+.notes-list {
+  list-style: none;
+}
+
+.notes-list li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.notes-list li:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 1px 4px rgba(67, 97, 238, 0.08);
+}
+
+.note-title {
+  flex: 1;
+  font-weight: 600;
+  color: #111827;
+}
+
+.note-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.note-actions a {
+  font-size: 0.85rem;
+  color: #4361ee;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.note-actions a:hover {
+  background: #eef2ff;
+  text-decoration: none;
+}
+
+.note-actions form {
+  flex-direction: row;
+}
+
+.note-actions button[type="submit"] {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  align-self: auto;
+  margin-top: 0;
+}
+
+.note-actions button[type="submit"]:hover {
+  background: #fef2f2;
+}
+
+.notes-empty {
+  color: #6b7280;
+  text-align: center;
+  padding: 2.5rem 0;
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Note</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/notes">My Notes</a>
+    <form action="/logout" method="POST" style="display:inline;">
+      <button type="submit">Log out</button>
+    </form>
+  </nav>
+
+  <main>
+    <h1>New Note</h1>
+
+    <% if (errors.length > 0) { %>
+      <ul class="errors">
+        <% errors.forEach(e => { %>
+          <li><%= e.msg %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <form action="/notes" method="POST">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="<%= title %>" required autofocus>
+
+      <label for="body">Body</label>
+      <textarea id="body" name="body" rows="10"><%= body %></textarea>
+
+      <div class="form-actions">
+        <button type="submit">Save note</button>
+        <a href="/notes">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
