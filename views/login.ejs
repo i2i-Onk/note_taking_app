@@ -1,3 +1,5 @@
+<%# Rendered by authController.getLogin / postLogin.
+    Locals: errors (array of { msg } objects, empty on first load). %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +12,7 @@
   <main class="auth-container">
     <h1>Log in</h1>
 
+    <%# Validation/auth errors from express-validator or the controller %>
     <% if (errors.length > 0) { %>
       <ul class="errors">
         <% errors.forEach(e => { %>

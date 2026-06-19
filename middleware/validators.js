@@ -1,5 +1,11 @@
+// express-validator chains for every form in the app. Each array is mounted
+// as route middleware (see routes/authRoutes.js and routes/noteRoutes.js);
+// the matching controller reads validationResult(req) to decide whether to
+// proceed or re-render the form with the messages defined here.
+
 const { body } = require('express-validator');
 
+// POST /register — username + password + confirmPassword
 exports.validateRegister = [
   body('username')
     .trim()
@@ -14,11 +20,14 @@ exports.validateRegister = [
     .withMessage('Passwords do not match.'),
 ];
 
+// POST /login — just check both fields are present; the controller decides
+// whether the credentials are actually correct
 exports.validateLogin = [
   body('username').trim().notEmpty().withMessage('Username is required.'),
   body('password').notEmpty().withMessage('Password is required.'),
 ];
 
+// POST /notes and PUT /notes/:id — create and update share the same rules
 exports.validateNote = [
   body('title')
     .trim()

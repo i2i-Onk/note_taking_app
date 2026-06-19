@@ -1,3 +1,6 @@
+<%# Rendered by noteController.index — GET /notes.
+    Locals: notes (array of Note documents, already scoped to this user),
+    username (for the "logged in as" header). %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +33,7 @@
             <span class="note-date"><%= note.updatedAt.toLocaleDateString() %></span>
             <div class="note-actions">
               <a href="/notes/<%= note._id %>/edit">Edit</a>
+              <%# ?_method=DELETE is read by method-override to turn this POST into a real DELETE %>
               <form action="/notes/<%= note._id %>?_method=DELETE" method="POST">
                 <button type="submit"
                   onclick="return confirm('Delete this note?')">Delete</button>

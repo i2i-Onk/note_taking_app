@@ -1,3 +1,5 @@
+<%# Rendered by authController.getRegister / postRegister.
+    Locals: errors (array of { msg } objects, empty on first load). %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +12,7 @@
   <main class="auth-container">
     <h1>Create an account</h1>
 
+    <%# Validation errors from express-validator, or "username taken" from the controller %>
     <% if (errors.length > 0) { %>
       <ul class="errors">
         <% errors.forEach(e => { %>
